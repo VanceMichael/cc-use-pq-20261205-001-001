@@ -81,6 +81,10 @@ export function customerView(store:Ledger, order:Order) {
   const quotes=store.list('quotes',order.id).filter(q=>q.id===order.quote);
   const quote=quotes[0];
   const values=balance(store,order.id);
+  const corrections=store.list('corrections',order.id);
+  const correctionDelta=corrections.filter(c=>c.status==='approved').reduce((n,c)=>n+c.priceDelta,0);
+  const proposedCorrectionDelta=corrections.filter(c=>c.status==='registered')
+    .reduce((n,c)=>n+c.proposedPriceDelta,0);
   const slots=store.list('appointments',order.id).map(x=>({
     id:x.id,type:x.type,starts:x.starts,ends:x.ends,status:x.state,completedAt:x.completedAt
   }));
@@ -89,7 +93,9 @@ export function customerView(store:Ledger, order:Order) {
     state:order.state,
     appointment:slots,
     promisedAt:order.promisedAt,
-    price:quote ? {currency:quote.currency,quoted:quote.total,paid:values.net,due:quote.total-values.net} : null,
+    price:quote ? {currency:quote.currency,quoted:quote.total,paid:values.net,due:quote.total-values.net,
+      correctionDelta,proposedCorrectionDelta,amendedTotal:quote.total+correctionDelta,
+      amendedDue:quote.total+correctionDelta-values.net} : null,
     collection:collectionView(store,order).receipts
   };
 }

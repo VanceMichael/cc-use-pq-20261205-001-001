@@ -10,7 +10,8 @@
     "build": "node node_modules/typescript/bin/tsc -p tsconfig.json",
     "start": "node dist/src/index.js",
     "test": "npm run build && node --test dist/tests/*.test.js",
-    "acceptance": "node dist/tests/acceptance.js"
+    "acceptance": "node dist/tests/acceptance.js",
+    "correction": "npm run build && node dist/tests/correction-scenario.js"
   },
   "devDependencies": {
     "@types/node": "22.15.30",

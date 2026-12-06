@@ -12,6 +12,7 @@ import {issueFinish, recordCheck, recordFitting} from '../workroom/fitting.js';
 import {collectMoney, refundMoney} from '../handoff/money.js';
 import {collectionView, openBalance, releaseOrder} from '../handoff/collection.js';
 import {enterIntervention, closeIntervention, interventionDesk} from '../workroom/interventions.js';
+import {openCorrection, approveCorrection, correctionDesk} from '../orders/correction.js';
 import {batchClothAssessment, clothExposure} from '../stock/provenance.js';
 import {customerView, dueDesk, productionView, quoteView, turnover, workroomLoad} from '../handoff/reports.js';
 
@@ -147,6 +148,16 @@ export class Workbench {
         const r=closeIntervention(db,ctx,raw);
         return {subject:r.order,result:r,audit:{id:r.id,resolution:r.resolution}};
       }
+      case 'correction-open': {
+        const r=openCorrection(db,ctx,raw);
+        return {subject:r.correction.order,result:r,audit:{correction:r.correction.id,
+          status:r.correction.status,items:r.correction.items.length,delta:r.correction.proposedPriceDelta}};
+      }
+      case 'correction-approve': {
+        const r=approveCorrection(db,ctx,raw);
+        return {subject:r.correction.order,result:r,audit:{correction:r.correction.id,
+          approvedBy:r.correction.approvedBy,priceDelta:r.correction.priceDelta,newDeadline:r.correction.newDeadline}};
+      }
       case 'payment': {
         const r=collectMoney(db,ctx,raw);
         return {subject:r.transaction.order,result:r,audit:{payment:r.transaction.id,amount:r.transaction.amount}};
@@ -185,6 +196,9 @@ export class Workbench {
       case 'interventions':
         role(actor,'manager','cutter','inspector','fitter','desk');
         return interventionDesk(this.ledger,order.id,now);
+      case 'corrections':
+        role(actor,'manager','desk','fitter','cutter','inspector','cashier');
+        return correctionDesk(this.ledger,order.id);
       case 'cloth':
         role(actor,'manager','cutter','inspector','stock');
         return clothExposure(this.ledger,order,now);

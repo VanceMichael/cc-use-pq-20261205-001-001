@@ -240,6 +240,59 @@ export interface Intervention {
   resolvedAt: number | null;
 }
 
+export type CorrectionDisposition = 'alter' | 'recut' | 'replan' | 'accept-old';
+
+export interface CorrectionMaterialCheck {
+  part: string;
+  clothClass: string;
+  shade: string | null;
+  requiredLength: number;
+  sufficient: boolean;
+  options: Array<{roll: string; shade: string; free: number}>;
+}
+
+export interface CorrectionItem {
+  garment: number;
+  parts: string[];
+  disposition: CorrectionDisposition;
+  basisLengths: Record<string, number>;
+  newLengths: Record<string, number>;
+  requiredDelta: number;
+  reserve: number;
+  allowanceSufficient: boolean;
+  material: CorrectionMaterialCheck[];
+  materialSufficient: boolean;
+  refitParts: string[];
+  intervention: string | null;
+  note: string | null;
+}
+
+export interface CorrectionApproval {
+  customer: string;
+  statement: string;
+  at: number;
+  by: string;
+}
+
+export interface Correction {
+  id: string;
+  order: string;
+  profile: string;
+  basisProfile: string;
+  detail: string;
+  items: CorrectionItem[];
+  proposedPriceDelta: number;
+  proposedNewDeadline: number | null;
+  priceDelta: number;
+  newDeadline: number | null;
+  status: 'registered' | 'approved';
+  openedBy: string;
+  openedAt: number;
+  approval: CorrectionApproval | null;
+  approvedBy: string | null;
+  approvedAt: number | null;
+}
+
 export interface Event {
   sequence: number;
   revision: number;
@@ -266,6 +319,7 @@ export interface Tables {
   transactions: Transaction;
   releases: Release;
   interventions: Intervention;
+  corrections: Correction;
 }
 
 export const axes: readonly Axis[] = ['chest', 'waist', 'length', 'arm'];

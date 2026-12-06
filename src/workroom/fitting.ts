@@ -25,7 +25,7 @@ export function recordFitting(store:Ledger,ctx:Context,raw:unknown,staff:Readonl
   role(ctx.actor,'fitter','manager');
   const d=object(raw,['id','order','slot','garment','profile','outcome','adjustments'],['ticket','assigned']);
   const order=orderFor(store,ctx,d.order);
-  requireThat(order.state==='assembly'||order.state==='fitting','fitting-stage','当前不能试身');
+  requireThat(order.state==='cutting'||order.state==='assembly'||order.state==='fitting','fitting-stage','当前不能试身');
   const quote=acceptedQuote(store,order);
   const garment=garmentNumber(d.garment,quote.quantity);
   requireClear(store,order.id,garment,'fitting');

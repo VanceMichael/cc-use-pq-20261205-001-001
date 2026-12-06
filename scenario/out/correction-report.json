@@ -1,0 +1,2271 @@
+{
+  "task": "pq-20261205-001-001",
+  "generatedAt": "2026-12-06T09:48:27.818Z",
+  "system": "atelier-order-workbench (HTTP + SQLite, 真实命令栈)",
+  "cases": {
+    "repairable": {
+      "case": "repairable",
+      "armStandingMm": 520,
+      "armRaisedMm": 540,
+      "sleeveNeedOldMm": 830,
+      "sleeveNeedNewMm": 850,
+      "requiredDeltaMm": 20,
+      "garment1": {
+        "role": "已落剪+初缝+旧试身通过",
+        "materials": {
+          "quotePieces": [
+            {
+              "part": "body",
+              "roll": "rf1",
+              "shade": "forest",
+              "segmentMm": 1300,
+              "state": "cut",
+              "frozenUnitPriceFenPerM": 1280,
+              "costFen": 1664
+            },
+            {
+              "part": "lining",
+              "roll": "rl1",
+              "shade": "ivory",
+              "segmentMm": 1060,
+              "state": "cut",
+              "frozenUnitPriceFenPerM": 420,
+              "costFen": 446
+            },
+            {
+              "part": "sleeve",
+              "roll": "rf1",
+              "shade": "forest",
+              "segmentMm": 830,
+              "state": "cut",
+              "frozenUnitPriceFenPerM": 1280,
+              "costFen": 1063
+            }
+          ],
+          "sleeveReserveMm": 30,
+          "verdict": "可修（余量30 ≥ 需放20）"
+        },
+        "correction": {
+          "disposition": "alter",
+          "ticket": "adj-1",
+          "changedParts": [
+            "sleeve"
+          ],
+          "newFitting": {
+            "visit": "v-ok",
+            "fitter": "fit2",
+            "fitting": "f-ok",
+            "round": 3,
+            "profile": "m2",
+            "outcome": "pass"
+          },
+          "oldCredential": {
+            "visit": "v-old",
+            "fitting": "f-old",
+            "outcome": "pass",
+            "retained": true,
+            "reusedForNewVerification": false
+          }
+        },
+        "nextWork": "外套1更正复验已通过：下一项由 cut1/manager 办理 finish-issue 收尾票（changes 含全部版型部位），随后 finish 完工与 inspect1 独立质验",
+        "price": {
+          "contractTotalFen": 366346,
+          "correctionDeltaFen": 0,
+          "customerVisibleQuotedFen": 366346
+        }
+      },
+      "garment2": {
+        "role": "未裁剪，仍在布卷",
+        "materials": {
+          "quotePieces": [
+            {
+              "part": "body",
+              "roll": "rf1",
+              "shade": "forest",
+              "segmentMm": 1300,
+              "state": "reserved",
+              "frozenUnitPriceFenPerM": 1280,
+              "costFen": 1664
+            },
+            {
+              "part": "lining",
+              "roll": "rl1",
+              "shade": "ivory",
+              "segmentMm": 1060,
+              "state": "reserved",
+              "frozenUnitPriceFenPerM": 420,
+              "costFen": 446
+            },
+            {
+              "part": "sleeve",
+              "roll": "rf1",
+              "shade": "forest",
+              "segmentMm": 830,
+              "state": "reserved",
+              "frozenUnitPriceFenPerM": 1280,
+              "costFen": 1063
+            }
+          ],
+          "newSleeveLengthMm": 850,
+          "sameShade": {
+            "shade": "forest",
+            "rolls": [
+              {
+                "roll": "rf1",
+                "state": "available",
+                "largestFreeMm": 17690,
+                "usableMm": 17690,
+                "unitPriceFenPerM": 1280
+              },
+              {
+                "roll": "rf2",
+                "state": "available",
+                "largestFreeMm": 8000,
+                "usableMm": 8000,
+                "unitPriceFenPerM": 1560
+              }
+            ],
+            "navyRollExcluded": "rn1(navy) 色批不同，不参与同色改版"
+          },
+          "materialCheck": "通过：forest 同色连续可用段均 ≥ 新袖长850mm"
+        },
+        "correction": {
+          "disposition": "replan",
+          "profile": "m2",
+          "intervention": "iv-g2(closed)",
+          "retainedAppointment": {
+            "id": "v-g2-plan",
+            "starts": 1796695200,
+            "person": "fit2",
+            "state": "booked"
+          }
+        },
+        "nextWork": "iv-g2 已解除且材料/定金齐备：下一项为 cut1 对 garment 2 办理 cut（按 corr-main 的 m2 袖长850mm 更正下料指令核对），随后发 assembly-2 车缝票；原保留的 v-g2-plan(12-08 fit2) 可作为其首次试身时段",
+        "price": {
+          "contractTotalShareNote": "q1 总价含两件；g2 袖段 830→850mm 同色补料差价 +25 分已记入 corr-main 并经顾客认可",
+          "approvedDeltaFen": 25
+        }
+      },
+      "customerPrice": {
+        "currency": "CNY",
+        "originalContractTotalFen": 366346,
+        "originalContractTotal": "3663.46 元",
+        "depositPaidFen": 109904,
+        "depositPaid": "1099.04 元",
+        "originalDueFen": 256442,
+        "originalDue": "2564.42 元",
+        "approvedCorrectionDeltaFen": 25,
+        "approvedCorrectionDelta": "0.25 元",
+        "amendedTotalFen": 366371,
+        "amendedTotal": "3663.71 元",
+        "amendedDueFen": 256467,
+        "amendedDue": "2564.67 元",
+        "approvedNewDeadlineUnix": 1797674400,
+        "originalDeadlineUnix": 1797588000
+      },
+      "scopeIsolation": {
+        "siblingOrder": "o-keep",
+        "untouchedTicket": {
+          "id": "assembly-keep",
+          "state": "done"
+        },
+        "untouchedAppointment": {
+          "id": "v-keep",
+          "status": "booked"
+        },
+        "o1UntouchedHistory": {
+          "oldVisit": "v-old/finished",
+          "oldFitting": "f-old/pass retained",
+          "assemblyTicket": "assembly-1/done"
+        }
+      },
+      "evidence": {
+        "fOld": {
+          "id": "f-old",
+          "order": "o1",
+          "garment": 1,
+          "slot": "v-old",
+          "round": 1,
+          "outcome": "pass",
+          "profile": "m1",
+          "adjustments": [],
+          "by": "fit1",
+          "at": 1796437200
+        },
+        "fDx": {
+          "id": "f-dx",
+          "order": "o1",
+          "garment": 1,
+          "slot": "v-dx",
+          "round": 2,
+          "outcome": "adjust",
+          "profile": "m2",
+          "adjustments": [
+            {
+              "part": "sleeve",
+              "delta": 20,
+              "comment": "抬臂补量+20mm；放袖缝余量20mm达到新袖长850mm"
+            }
+          ],
+          "by": "fit1",
+          "at": 1796536200
+        },
+        "adjTicket": {
+          "id": "adj-1",
+          "garment": 1,
+          "phase": "adjustment",
+          "previous": "assembly-1",
+          "changes": [
+            "sleeve"
+          ],
+          "assigned": "cut1",
+          "order": "o1",
+          "state": "waiting",
+          "issuedAt": 1796536200,
+          "startedAt": null,
+          "completedAt": null,
+          "note": null
+        },
+        "fOk": {
+          "id": "f-ok",
+          "order": "o1",
+          "garment": 1,
+          "slot": "v-ok",
+          "round": 3,
+          "outcome": "pass",
+          "profile": "m2",
+          "adjustments": [],
+          "by": "fit2",
+          "at": 1796547000
+        },
+        "correction": {
+          "id": "corr-main",
+          "order": "o1",
+          "profile": "m2",
+          "basisProfile": "m1",
+          "detail": "受理一次有 m2 实测量体记录的局部更正：仅袖长相关部件。外套1余量判定可修整；外套2未裁按新尺寸改版。同色 forest 料与 q1 原约定价已核对。",
+          "items": [
+            {
+              "garment": 1,
+              "parts": [
+                "sleeve"
+              ],
+              "disposition": "alter",
+              "basisLengths": {
+                "sleeve": 830
+              },
+              "newLengths": {
+                "sleeve": 850
+              },
+              "requiredDelta": 20,
+              "reserve": 30,
+              "allowanceSufficient": true,
+              "material": [
+                {
+                  "part": "sleeve",
+                  "clothClass": "wool",
+                  "shade": "forest",
+                  "requiredLength": 850,
+                  "sufficient": true,
+                  "options": [
+                    {
+                      "roll": "rf1",
+                      "shade": "forest",
+                      "free": 17690
+                    },
+                    {
+                      "roll": "rf2",
+                      "shade": "forest",
+                      "free": 8000
+                    }
+                  ]
+                }
+              ],
+              "materialSufficient": true,
+              "refitParts": [
+                "sleeve"
+              ],
+              "intervention": "iv-g1",
+              "note": "实物复核袖片可放余量 30mm ≥ 所需 20mm"
+            },
+            {
+              "garment": 2,
+              "parts": [
+                "sleeve"
+              ],
+              "disposition": "replan",
+              "basisLengths": {
+                "sleeve": 830
+              },
+              "newLengths": {
+                "sleeve": 850
+              },
+              "requiredDelta": 20,
+              "reserve": 0,
+              "allowanceSufficient": false,
+              "material": [
+                {
+                  "part": "sleeve",
+                  "clothClass": "wool",
+                  "shade": "forest",
+                  "requiredLength": 850,
+                  "sufficient": true,
+                  "options": [
+                    {
+                      "roll": "rf1",
+                      "shade": "forest",
+                      "free": 17690
+                    },
+                    {
+                      "roll": "rf2",
+                      "shade": "forest",
+                      "free": 8000
+                    }
+                  ]
+                }
+              ],
+              "materialSufficient": true,
+              "refitParts": [
+                "sleeve"
+              ],
+              "intervention": "iv-g2",
+              "note": "未裁剪；rf1(forest) 当前最大可用连续段 17690mm、rf2 8000mm，新袖长 850mm 可满足"
+            }
+          ],
+          "proposedPriceDelta": 25,
+          "proposedNewDeadline": 1797674400,
+          "priceDelta": 0,
+          "newDeadline": null,
+          "status": "registered",
+          "openedBy": "fit1",
+          "openedAt": 1796524800,
+          "approval": null,
+          "approvedBy": null,
+          "approvedAt": null
+        },
+        "approved": {
+          "id": "corr-main",
+          "order": "o1",
+          "profile": "m2",
+          "basisProfile": "m1",
+          "detail": "受理一次有 m2 实测量体记录的局部更正：仅袖长相关部件。外套1余量判定可修整；外套2未裁按新尺寸改版。同色 forest 料与 q1 原约定价已核对。",
+          "items": [
+            {
+              "garment": 1,
+              "parts": [
+                "sleeve"
+              ],
+              "disposition": "alter",
+              "basisLengths": {
+                "sleeve": 830
+              },
+              "newLengths": {
+                "sleeve": 850
+              },
+              "requiredDelta": 20,
+              "reserve": 30,
+              "allowanceSufficient": true,
+              "material": [
+                {
+                  "part": "sleeve",
+                  "clothClass": "wool",
+                  "shade": "forest",
+                  "requiredLength": 850,
+                  "sufficient": true,
+                  "options": [
+                    {
+                      "roll": "rf1",
+                      "shade": "forest",
+                      "free": 17690
+                    },
+                    {
+                      "roll": "rf2",
+                      "shade": "forest",
+                      "free": 8000
+                    }
+                  ]
+                }
+              ],
+              "materialSufficient": true,
+              "refitParts": [
+                "sleeve"
+              ],
+              "intervention": "iv-g1",
+              "note": "实物复核袖片可放余量 30mm ≥ 所需 20mm"
+            },
+            {
+              "garment": 2,
+              "parts": [
+                "sleeve"
+              ],
+              "disposition": "replan",
+              "basisLengths": {
+                "sleeve": 830
+              },
+              "newLengths": {
+                "sleeve": 850
+              },
+              "requiredDelta": 20,
+              "reserve": 0,
+              "allowanceSufficient": false,
+              "material": [
+                {
+                  "part": "sleeve",
+                  "clothClass": "wool",
+                  "shade": "forest",
+                  "requiredLength": 850,
+                  "sufficient": true,
+                  "options": [
+                    {
+                      "roll": "rf1",
+                      "shade": "forest",
+                      "free": 17690
+                    },
+                    {
+                      "roll": "rf2",
+                      "shade": "forest",
+                      "free": 8000
+                    }
+                  ]
+                }
+              ],
+              "materialSufficient": true,
+              "refitParts": [
+                "sleeve"
+              ],
+              "intervention": "iv-g2",
+              "note": "未裁剪；rf1(forest) 当前最大可用连续段 17690mm、rf2 8000mm，新袖长 850mm 可满足"
+            }
+          ],
+          "proposedPriceDelta": 25,
+          "proposedNewDeadline": 1797674400,
+          "priceDelta": 25,
+          "newDeadline": 1797674400,
+          "status": "approved",
+          "openedBy": "fit1",
+          "openedAt": 1796524800,
+          "approval": {
+            "customer": "c-lin",
+            "statement": "顾客 c-lin 2026-12-06 11:10 现场认可：外套1袖长按抬臂尺寸修整且不加价；外套2按新袖长850mm制作，认可同色补料差价25分；认可新工期 2026-12-19 18:00（原约定送达 12-18 18:00）。",
+            "at": 1796526600,
+            "by": "manager1"
+          },
+          "approvedBy": "manager1",
+          "approvedAt": 1796526600
+        },
+        "production": {
+          "order": "o1",
+          "state": "fitting",
+          "due": 1797588000,
+          "pattern": "coat-a",
+          "originalProfile": "m1",
+          "garments": [
+            {
+              "garment": 1,
+              "plannedPieces": 3,
+              "cutPieces": 3,
+              "canCut": false,
+              "tickets": [
+                {
+                  "id": "adj-1",
+                  "assigned": "cut1",
+                  "phase": "adjustment",
+                  "state": "done",
+                  "parts": [
+                    "sleeve"
+                  ],
+                  "previous": "assembly-1"
+                },
+                {
+                  "id": "assembly-1",
+                  "assigned": "cut1",
+                  "phase": "assembly",
+                  "state": "done",
+                  "parts": [
+                    "body",
+                    "lining",
+                    "sleeve"
+                  ],
+                  "previous": null
+                }
+              ],
+              "fittings": [
+                {
+                  "id": "f-old",
+                  "slot": "v-old",
+                  "result": "pass",
+                  "round": 1,
+                  "at": 1796437200
+                },
+                {
+                  "id": "f-dx",
+                  "slot": "v-dx",
+                  "result": "adjust",
+                  "round": 2,
+                  "at": 1796536200
+                },
+                {
+                  "id": "f-ok",
+                  "slot": "v-ok",
+                  "result": "pass",
+                  "round": 3,
+                  "at": 1796547000
+                }
+              ],
+              "additionalFittings": 0,
+              "check": null
+            },
+            {
+              "garment": 2,
+              "plannedPieces": 3,
+              "cutPieces": 0,
+              "canCut": true,
+              "tickets": [],
+              "fittings": [],
+              "additionalFittings": 2,
+              "check": null
+            }
+          ],
+          "awaitingCut": [
+            2
+          ],
+          "unfinishedTickets": [],
+          "openFittings": [
+            {
+              "id": "v-g2-plan",
+              "order": "o1",
+              "type": "fitting",
+              "bay": "r1",
+              "person": "fit2",
+              "starts": 1796695200,
+              "ends": 1796697900,
+              "accessible": false,
+              "revision": 1,
+              "state": "booked",
+              "arrivedAt": null,
+              "completedAt": null,
+              "reason": null
+            }
+          ],
+          "canRelease": false,
+          "latestInspection": null
+        },
+        "interventionsView": {
+          "order": "o1",
+          "at": 1796548800,
+          "affected": [],
+          "oldest": null,
+          "openFor": 0,
+          "items": [
+            {
+              "id": "iv-g1",
+              "order": "o1",
+              "garment": 1,
+              "category": "size-dispute",
+              "phases": [
+                "cut",
+                "fitting",
+                "quality",
+                "release"
+              ],
+              "detail": "补量 m2 抬臂袖长54cm 对比 m1 直立52cm；外套1已落剪初缝且 f-old 按旧尺寸通过，冻结该件试身/质验/交付",
+              "openedBy": "fit1",
+              "openedAt": 1796523000,
+              "resolution": "corr-main 已经顾客认可：g1 袖片余量30mm够用，按+20mm修整；解除该件 fitting/quality/release/cut 冻结，办理更正试身与修整票",
+              "resolvedBy": "manager1",
+              "resolvedAt": 1796527200,
+              "duration": 4200
+            },
+            {
+              "id": "iv-g2",
+              "order": "o1",
+              "garment": 2,
+              "category": "size-dispute",
+              "phases": [
+                "cut",
+                "fitting",
+                "quality",
+                "release"
+              ],
+              "detail": "外套2未裁剪仍在 rf1 布卷；暂停按 q1 旧袖段落剪，待同色料核对与顾客确认新尺寸/差价/工期",
+              "openedBy": "fit1",
+              "openedAt": 1796523000,
+              "resolution": "corr-main 已经顾客认可：g2 未裁，forest 同色材料核对充足，按 m2 新袖长850mm落剪；解除该件 cut 冻结",
+              "resolvedBy": "manager1",
+              "resolvedAt": 1796527200,
+              "duration": 4200
+            }
+          ]
+        },
+        "correctionsView": {
+          "order": "o1",
+          "corrections": [
+            {
+              "id": "corr-main",
+              "order": "o1",
+              "profile": "m2",
+              "basisProfile": "m1",
+              "detail": "受理一次有 m2 实测量体记录的局部更正：仅袖长相关部件。外套1余量判定可修整；外套2未裁按新尺寸改版。同色 forest 料与 q1 原约定价已核对。",
+              "items": [
+                {
+                  "garment": 1,
+                  "parts": [
+                    "sleeve"
+                  ],
+                  "disposition": "alter",
+                  "basisLengths": {
+                    "sleeve": 830
+                  },
+                  "newLengths": {
+                    "sleeve": 850
+                  },
+                  "requiredDelta": 20,
+                  "reserve": 30,
+                  "allowanceSufficient": true,
+                  "material": [
+                    {
+                      "part": "sleeve",
+                      "clothClass": "wool",
+                      "shade": "forest",
+                      "requiredLength": 850,
+                      "sufficient": true,
+                      "options": [
+                        {
+                          "roll": "rf1",
+                          "shade": "forest",
+                          "free": 17690
+                        },
+                        {
+                          "roll": "rf2",
+                          "shade": "forest",
+                          "free": 8000
+                        }
+                      ]
+                    }
+                  ],
+                  "materialSufficient": true,
+                  "refitParts": [
+                    "sleeve"
+                  ],
+                  "intervention": "iv-g1",
+                  "note": "实物复核袖片可放余量 30mm ≥ 所需 20mm"
+                },
+                {
+                  "garment": 2,
+                  "parts": [
+                    "sleeve"
+                  ],
+                  "disposition": "replan",
+                  "basisLengths": {
+                    "sleeve": 830
+                  },
+                  "newLengths": {
+                    "sleeve": 850
+                  },
+                  "requiredDelta": 20,
+                  "reserve": 0,
+                  "allowanceSufficient": false,
+                  "material": [
+                    {
+                      "part": "sleeve",
+                      "clothClass": "wool",
+                      "shade": "forest",
+                      "requiredLength": 850,
+                      "sufficient": true,
+                      "options": [
+                        {
+                          "roll": "rf1",
+                          "shade": "forest",
+                          "free": 17690
+                        },
+                        {
+                          "roll": "rf2",
+                          "shade": "forest",
+                          "free": 8000
+                        }
+                      ]
+                    }
+                  ],
+                  "materialSufficient": true,
+                  "refitParts": [
+                    "sleeve"
+                  ],
+                  "intervention": "iv-g2",
+                  "note": "未裁剪；rf1(forest) 当前最大可用连续段 17690mm、rf2 8000mm，新袖长 850mm 可满足"
+                }
+              ],
+              "proposedPriceDelta": 25,
+              "proposedNewDeadline": 1797674400,
+              "priceDelta": 25,
+              "newDeadline": 1797674400,
+              "status": "approved",
+              "openedBy": "fit1",
+              "openedAt": 1796524800,
+              "approval": {
+                "customer": "c-lin",
+                "statement": "顾客 c-lin 2026-12-06 11:10 现场认可：外套1袖长按抬臂尺寸修整且不加价；外套2按新袖长850mm制作，认可同色补料差价25分；认可新工期 2026-12-19 18:00（原约定送达 12-18 18:00）。",
+                "at": 1796526600,
+                "by": "manager1"
+              },
+              "approvedBy": "manager1",
+              "approvedAt": 1796526600
+            }
+          ],
+          "approvedDelta": 25,
+          "proposedDelta": 0
+        },
+        "summary": {
+          "order": "o1",
+          "state": "fitting",
+          "appointment": [
+            {
+              "id": "v-dx",
+              "type": "fitting",
+              "starts": 1796535000,
+              "ends": 1796537700,
+              "status": "finished",
+              "completedAt": 1796537400
+            },
+            {
+              "id": "v-g2-plan",
+              "type": "fitting",
+              "starts": 1796695200,
+              "ends": 1796697900,
+              "status": "booked",
+              "completedAt": null
+            },
+            {
+              "id": "v-ok",
+              "type": "fitting",
+              "starts": 1796545800,
+              "ends": 1796548500,
+              "status": "finished",
+              "completedAt": 1796548200
+            },
+            {
+              "id": "v-old",
+              "type": "fitting",
+              "starts": 1796436000,
+              "ends": 1796438700,
+              "status": "finished",
+              "completedAt": 1796438400
+            }
+          ],
+          "promisedAt": 1797588000,
+          "price": {
+            "currency": "CNY",
+            "quoted": 366346,
+            "paid": 109904,
+            "due": 256442,
+            "correctionDelta": 25,
+            "proposedCorrectionDelta": 0,
+            "amendedTotal": 366371,
+            "amendedDue": 256467
+          },
+          "collection": []
+        },
+        "keepProduction": {
+          "order": "o-keep",
+          "state": "assembly",
+          "due": 1797588000,
+          "pattern": "coat-a",
+          "originalProfile": "m-keep",
+          "garments": [
+            {
+              "garment": 1,
+              "plannedPieces": 3,
+              "cutPieces": 3,
+              "canCut": false,
+              "tickets": [
+                {
+                  "id": "assembly-keep",
+                  "assigned": "cut2",
+                  "phase": "assembly",
+                  "state": "done",
+                  "parts": [
+                    "body",
+                    "lining",
+                    "sleeve"
+                  ],
+                  "previous": null
+                }
+              ],
+              "fittings": [],
+              "additionalFittings": 2,
+              "check": null
+            }
+          ],
+          "awaitingCut": [],
+          "unfinishedTickets": [],
+          "openFittings": [
+            {
+              "id": "v-keep",
+              "order": "o-keep",
+              "type": "fitting",
+              "bay": "r1",
+              "person": "fit2",
+              "starts": 1796608800,
+              "ends": 1796611500,
+              "accessible": false,
+              "revision": 1,
+              "state": "booked",
+              "arrivedAt": null,
+              "completedAt": null,
+              "reason": null
+            }
+          ],
+          "canRelease": false,
+          "latestInspection": null
+        },
+        "keepSummary": {
+          "order": "o-keep",
+          "state": "assembly",
+          "appointment": [
+            {
+              "id": "v-keep",
+              "type": "fitting",
+              "starts": 1796608800,
+              "ends": 1796611500,
+              "status": "booked",
+              "completedAt": null
+            }
+          ],
+          "promisedAt": 1797588000,
+          "price": {
+            "currency": "CNY",
+            "quoted": 183054,
+            "paid": 54917,
+            "due": 128137,
+            "correctionDelta": 0,
+            "proposedCorrectionDelta": 0,
+            "amendedTotal": 183054,
+            "amendedDue": 128137
+          },
+          "collection": []
+        },
+        "measurementHistory": [
+          {
+            "id": "m2",
+            "customer": "c-lin",
+            "by": "fit1",
+            "at": 1796521200,
+            "units": "mm",
+            "dimensions": {
+              "chest": 980,
+              "waist": 860,
+              "length": 740,
+              "arm": 540
+            },
+            "posture": "12月6日补量：抬臂约45度自然保持，袖长54cm；m1 为直立贴臂52cm，抬臂需多留量",
+            "previous": "m1",
+            "latest": true
+          },
+          {
+            "id": "m1",
+            "customer": "c-lin",
+            "by": "fit1",
+            "at": 1796347800,
+            "units": "mm",
+            "dimensions": {
+              "chest": 980,
+              "waist": 860,
+              "length": 740,
+              "arm": 520
+            },
+            "posture": "初次量体：直立贴臂量袖长52cm；只记录站直姿态，未做抬臂动作记录",
+            "previous": null,
+            "latest": false
+          }
+        ],
+        "historyActions": [
+          "order-open",
+          "quote-offer",
+          "quote-accept",
+          "payment",
+          "cut",
+          "ticket-start",
+          "ticket-done",
+          "visit-book",
+          "visit-arrive",
+          "fitting",
+          "visit-close",
+          "intervention-open",
+          "intervention-open",
+          "correction-open",
+          "correction-approve",
+          "intervention-close",
+          "intervention-close",
+          "visit-book",
+          "visit-arrive",
+          "fitting",
+          "visit-close",
+          "ticket-start",
+          "ticket-done",
+          "visit-book",
+          "visit-arrive",
+          "fitting",
+          "visit-close",
+          "visit-book"
+        ]
+      },
+      "steps": [
+        {
+          "at": 1796346300,
+          "actor": "manager1",
+          "action": "pattern-add",
+          "revision": 1
+        },
+        {
+          "at": 1796346600,
+          "actor": "stock1",
+          "action": "roll-add",
+          "revision": null
+        },
+        {
+          "at": 1796346600,
+          "actor": "stock1",
+          "action": "roll-add",
+          "revision": null
+        },
+        {
+          "at": 1796346600,
+          "actor": "stock1",
+          "action": "roll-add",
+          "revision": null
+        },
+        {
+          "at": 1796346600,
+          "actor": "stock1",
+          "action": "roll-add",
+          "revision": null
+        },
+        {
+          "at": 1796347200,
+          "actor": "desk1",
+          "action": "order-open",
+          "revision": null
+        },
+        {
+          "at": 1796347800,
+          "actor": "fit1",
+          "action": "measure",
+          "revision": null
+        },
+        {
+          "at": 1796348400,
+          "actor": "desk1",
+          "action": "quote-offer",
+          "revision": null
+        },
+        {
+          "at": 1796349000,
+          "actor": "manager1",
+          "action": "room-add",
+          "revision": null
+        },
+        {
+          "at": 1796349000,
+          "actor": "manager1",
+          "action": "room-add",
+          "revision": null
+        },
+        {
+          "at": 1796349000,
+          "actor": "manager1",
+          "action": "shift-add",
+          "revision": null
+        },
+        {
+          "at": 1796349000,
+          "actor": "manager1",
+          "action": "shift-add",
+          "revision": null
+        },
+        {
+          "at": 1796349000,
+          "actor": "manager1",
+          "action": "shift-add",
+          "revision": null
+        },
+        {
+          "at": 1796349000,
+          "actor": "manager1",
+          "action": "shift-add",
+          "revision": null
+        },
+        {
+          "at": 1796349000,
+          "actor": "manager1",
+          "action": "shift-add",
+          "revision": null
+        },
+        {
+          "at": 1796349000,
+          "actor": "manager1",
+          "action": "shift-add",
+          "revision": null
+        },
+        {
+          "at": 1796349000,
+          "actor": "manager1",
+          "action": "shift-add",
+          "revision": null
+        },
+        {
+          "at": 1796349000,
+          "actor": "manager1",
+          "action": "shift-add",
+          "revision": null
+        },
+        {
+          "at": 1796349000,
+          "actor": "manager1",
+          "action": "shift-add",
+          "revision": null
+        },
+        {
+          "at": 1796349000,
+          "actor": "manager1",
+          "action": "shift-add",
+          "revision": null
+        },
+        {
+          "at": 1796349000,
+          "actor": "manager1",
+          "action": "shift-add",
+          "revision": null
+        },
+        {
+          "at": 1796349600,
+          "actor": "desk1",
+          "action": "quote-accept",
+          "revision": null
+        },
+        {
+          "at": 1796349900,
+          "actor": "cash1",
+          "action": "payment",
+          "revision": null
+        },
+        {
+          "at": 1796364000,
+          "actor": "cut1",
+          "action": "cut",
+          "revision": null
+        },
+        {
+          "at": 1796364600,
+          "actor": "cut1",
+          "action": "ticket-start",
+          "revision": null
+        },
+        {
+          "at": 1796373000,
+          "actor": "cut1",
+          "action": "ticket-done",
+          "revision": null
+        },
+        {
+          "at": 1796434800,
+          "actor": "desk1",
+          "action": "visit-book",
+          "revision": 1
+        },
+        {
+          "at": 1796436000,
+          "actor": "desk1",
+          "action": "visit-arrive",
+          "revision": 2
+        },
+        {
+          "at": 1796437200,
+          "actor": "fit1",
+          "action": "fitting",
+          "revision": null
+        },
+        {
+          "at": 1796438400,
+          "actor": "fit1",
+          "action": "visit-close",
+          "revision": 3
+        },
+        {
+          "at": 1796441400,
+          "actor": "desk1",
+          "action": "order-open",
+          "revision": null
+        },
+        {
+          "at": 1796441400,
+          "actor": "fit2",
+          "action": "measure",
+          "revision": null
+        },
+        {
+          "at": 1796441400,
+          "actor": "desk1",
+          "action": "quote-offer",
+          "revision": null
+        },
+        {
+          "at": 1796441400,
+          "actor": "desk1",
+          "action": "quote-accept",
+          "revision": null
+        },
+        {
+          "at": 1796441400,
+          "actor": "cash1",
+          "action": "payment",
+          "revision": null
+        },
+        {
+          "at": 1796441400,
+          "actor": "cut2",
+          "action": "cut",
+          "revision": null
+        },
+        {
+          "at": 1796441400,
+          "actor": "cut2",
+          "action": "ticket-start",
+          "revision": null
+        },
+        {
+          "at": 1796441400,
+          "actor": "cut2",
+          "action": "ticket-done",
+          "revision": null
+        },
+        {
+          "at": 1796441400,
+          "actor": "desk1",
+          "action": "visit-book",
+          "revision": 1
+        },
+        {
+          "at": 1796521200,
+          "actor": "fit1",
+          "action": "measure",
+          "revision": null
+        },
+        {
+          "at": 1796521200,
+          "actor": "fit1",
+          "action": "measure",
+          "expectedError": "measurement-stale",
+          "code": "measurement-stale"
+        },
+        {
+          "at": 1796523000,
+          "actor": "fit1",
+          "action": "intervention-open",
+          "revision": null
+        },
+        {
+          "at": 1796523000,
+          "actor": "fit1",
+          "action": "intervention-open",
+          "revision": null
+        },
+        {
+          "at": 1796523600,
+          "actor": "cut1",
+          "action": "cut",
+          "expectedError": "intervention",
+          "code": "intervention"
+        },
+        {
+          "at": 1796523600,
+          "actor": "desk1",
+          "action": "quote-offer",
+          "expectedError": "order-state",
+          "code": "order-state"
+        },
+        {
+          "at": 1796523600,
+          "actor": "desk1",
+          "action": "order-cancel",
+          "expectedError": "cancellation",
+          "code": "cancellation"
+        },
+        {
+          "at": 1796523600,
+          "actor": "desk1",
+          "action": "visit-arrive",
+          "expectedError": "appointment-stale",
+          "code": "appointment-stale"
+        },
+        {
+          "at": 1796524800,
+          "actor": "fit1",
+          "action": "correction-open",
+          "revision": null
+        },
+        {
+          "at": 1796526600,
+          "actor": "manager1",
+          "action": "correction-approve",
+          "revision": null
+        },
+        {
+          "at": 1796527200,
+          "actor": "manager1",
+          "action": "intervention-close",
+          "revision": null
+        },
+        {
+          "at": 1796527200,
+          "actor": "manager1",
+          "action": "intervention-close",
+          "revision": null
+        },
+        {
+          "at": 1796527800,
+          "actor": "fit1",
+          "action": "fitting",
+          "expectedError": "fitting-visit",
+          "code": "fitting-visit"
+        },
+        {
+          "at": 1796534400,
+          "actor": "desk1",
+          "action": "visit-book",
+          "revision": 1
+        },
+        {
+          "at": 1796535000,
+          "actor": "desk1",
+          "action": "visit-arrive",
+          "revision": 2
+        },
+        {
+          "at": 1796536200,
+          "actor": "fit1",
+          "action": "fitting",
+          "revision": null
+        },
+        {
+          "at": 1796537400,
+          "actor": "fit1",
+          "action": "visit-close",
+          "revision": 3
+        },
+        {
+          "at": 1796540400,
+          "actor": "cut1",
+          "action": "ticket-start",
+          "revision": null
+        },
+        {
+          "at": 1796542800,
+          "actor": "cut1",
+          "action": "ticket-done",
+          "revision": null
+        },
+        {
+          "at": 1796544000,
+          "actor": "desk1",
+          "action": "visit-book",
+          "revision": 1
+        },
+        {
+          "at": 1796545800,
+          "actor": "desk1",
+          "action": "visit-arrive",
+          "revision": 2
+        },
+        {
+          "at": 1796547000,
+          "actor": "fit2",
+          "action": "fitting",
+          "revision": null
+        },
+        {
+          "at": 1796548200,
+          "actor": "fit2",
+          "action": "visit-close",
+          "revision": 3
+        },
+        {
+          "at": 1796548800,
+          "actor": "desk1",
+          "action": "visit-book",
+          "revision": 1
+        }
+      ]
+    },
+    "nonRepairable": {
+      "case": "nonrepairable",
+      "armStandingMm": 520,
+      "armRaisedMm": 580,
+      "sleeveNeedOldMm": 830,
+      "sleeveNeedNewMm": 890,
+      "requiredDeltaMm": 60,
+      "decisionRule": "已裁袖片可放余量(版型 allowance=30mm 经实物复核) < 所需差值60mm → 禁止 alter；correction-open(alter) 被服务端以 allowance-insufficient 拒绝",
+      "garment1": {
+        "materials": [
+          {
+            "part": "body",
+            "roll": "rf1",
+            "segmentMm": 1300,
+            "state": "held",
+            "unitPriceFenPerM": 1280
+          },
+          {
+            "part": "lining",
+            "roll": "rl1",
+            "segmentMm": 1060,
+            "state": "held",
+            "unitPriceFenPerM": 420
+          },
+          {
+            "part": "sleeve",
+            "roll": "rf1",
+            "segmentMm": 830,
+            "state": "held",
+            "unitPriceFenPerM": 1280
+          }
+        ],
+        "verdict": "不可修整 → 明确重裁（corr-main disposition=recut，已顾客认可）",
+        "recutSleeve": {
+          "newLengthMm": 890,
+          "sameShadeOptions": [
+            {
+              "roll": "rf1",
+              "shade": "forest",
+              "free": 17690
+            },
+            {
+              "roll": "rf2",
+              "shade": "forest",
+              "free": 8000
+            }
+          ],
+          "materialDeltaFen": 77
+        },
+        "oldCredential": {
+          "visit": "v-old",
+          "fitting": "f-old",
+          "note": "旧通过凭据保留可查；不得替代重裁后的新验证（复用 v-old 被 fitting-visit 拒绝）"
+        },
+        "nextWork": "为 g1 sleeve 开立重裁/重做工票：从 rf1/rf2(forest) 取 890mm 同色新段重裁袖片，重新车缝后预约全新到店试身（按 sleeve 部件重试），再走收尾/质验",
+        "price": {
+          "contractTotalFen": 366346,
+          "approvedDeltaFen": 77
+        }
+      },
+      "garment2": {
+        "materials": [
+          {
+            "part": "body",
+            "roll": "rf1",
+            "segmentMm": 1300,
+            "state": "held",
+            "unitPriceFenPerM": 1280
+          },
+          {
+            "part": "lining",
+            "roll": "rl1",
+            "segmentMm": 1060,
+            "state": "held",
+            "unitPriceFenPerM": 420
+          },
+          {
+            "part": "sleeve",
+            "roll": "rf1",
+            "segmentMm": 830,
+            "state": "held",
+            "unitPriceFenPerM": 1280
+          }
+        ],
+        "verdict": "未裁 → corr-main disposition=replan，按890mm新尺寸落剪；同色材料核对通过",
+        "nextWork": "cut garment 2（m2 新袖长890mm）→ assembly-2 → 首次试身可沿用保留的 v-g2-plan 时段或另约",
+        "price": {
+          "approvedDeltaFen": 77
+        }
+      },
+      "customerPrice": {
+        "currency": "CNY",
+        "originalContractTotalFen": 366346,
+        "depositPaidFen": 109904,
+        "approvedCorrectionDeltaFen": 154,
+        "amendedTotalFen": 366500,
+        "approvedNewDeadlineUnix": 1797760800
+      },
+      "boundaryGuards": {
+        "wrongAlterRejected": "allowance-insufficient",
+        "silentRequoteRejected": "order-state",
+        "blanketCancelRejected": "cancellation",
+        "oldVisitRearriveRejected": "appointment-stale",
+        "oldCredentialReuseRejected": "fitting-visit",
+        "staleMeasurementBranchRejected": "measurement-stale",
+        "g2CutWhileHeldRejected": "intervention"
+      },
+      "scopeIsolation": {
+        "siblingOrder": "o-keep",
+        "untouchedTicket": {
+          "id": "assembly-keep",
+          "state": "done"
+        },
+        "untouchedAppointment": {
+          "id": "v-keep",
+          "status": "booked"
+        }
+      },
+      "evidence": {
+        "correction": {
+          "id": "corr-main",
+          "order": "o1",
+          "profile": "m2",
+          "basisProfile": "m1",
+          "detail": "补量差值+60mm 超过 g1 已裁袖片可放余量30mm：g1 明确走重裁；g2 未裁按890mm改版。同色 forest 料核对充足。",
+          "items": [
+            {
+              "garment": 1,
+              "parts": [
+                "sleeve"
+              ],
+              "disposition": "recut",
+              "basisLengths": {
+                "sleeve": 830
+              },
+              "newLengths": {
+                "sleeve": 890
+              },
+              "requiredDelta": 60,
+              "reserve": 30,
+              "allowanceSufficient": false,
+              "material": [
+                {
+                  "part": "sleeve",
+                  "clothClass": "wool",
+                  "shade": "forest",
+                  "requiredLength": 890,
+                  "sufficient": true,
+                  "options": [
+                    {
+                      "roll": "rf1",
+                      "shade": "forest",
+                      "free": 17690
+                    },
+                    {
+                      "roll": "rf2",
+                      "shade": "forest",
+                      "free": 8000
+                    }
+                  ]
+                }
+              ],
+              "materialSufficient": true,
+              "refitParts": [
+                "sleeve"
+              ],
+              "intervention": "iv-g1",
+              "note": "余量30 < 需放60，修整不可行；须按890mm 重裁袖片（同色 rf1/rf2）或由顾客接受旧52cm规格"
+            },
+            {
+              "garment": 2,
+              "parts": [
+                "sleeve"
+              ],
+              "disposition": "replan",
+              "basisLengths": {
+                "sleeve": 830
+              },
+              "newLengths": {
+                "sleeve": 890
+              },
+              "requiredDelta": 60,
+              "reserve": 0,
+              "allowanceSufficient": false,
+              "material": [
+                {
+                  "part": "sleeve",
+                  "clothClass": "wool",
+                  "shade": "forest",
+                  "requiredLength": 890,
+                  "sufficient": true,
+                  "options": [
+                    {
+                      "roll": "rf1",
+                      "shade": "forest",
+                      "free": 17690
+                    },
+                    {
+                      "roll": "rf2",
+                      "shade": "forest",
+                      "free": 8000
+                    }
+                  ]
+                }
+              ],
+              "materialSufficient": true,
+              "refitParts": [
+                "sleeve"
+              ],
+              "intervention": "iv-g2",
+              "note": "未裁，按新袖长890mm 改版；forest 连续料充足"
+            }
+          ],
+          "proposedPriceDelta": 154,
+          "proposedNewDeadline": 1797760800,
+          "priceDelta": 0,
+          "newDeadline": null,
+          "status": "registered",
+          "openedBy": "fit1",
+          "openedAt": 1796524800,
+          "approval": null,
+          "approvedBy": null,
+          "approvedAt": null
+        },
+        "approved": {
+          "id": "corr-main",
+          "order": "o1",
+          "profile": "m2",
+          "basisProfile": "m1",
+          "detail": "补量差值+60mm 超过 g1 已裁袖片可放余量30mm：g1 明确走重裁；g2 未裁按890mm改版。同色 forest 料核对充足。",
+          "items": [
+            {
+              "garment": 1,
+              "parts": [
+                "sleeve"
+              ],
+              "disposition": "recut",
+              "basisLengths": {
+                "sleeve": 830
+              },
+              "newLengths": {
+                "sleeve": 890
+              },
+              "requiredDelta": 60,
+              "reserve": 30,
+              "allowanceSufficient": false,
+              "material": [
+                {
+                  "part": "sleeve",
+                  "clothClass": "wool",
+                  "shade": "forest",
+                  "requiredLength": 890,
+                  "sufficient": true,
+                  "options": [
+                    {
+                      "roll": "rf1",
+                      "shade": "forest",
+                      "free": 17690
+                    },
+                    {
+                      "roll": "rf2",
+                      "shade": "forest",
+                      "free": 8000
+                    }
+                  ]
+                }
+              ],
+              "materialSufficient": true,
+              "refitParts": [
+                "sleeve"
+              ],
+              "intervention": "iv-g1",
+              "note": "余量30 < 需放60，修整不可行；须按890mm 重裁袖片（同色 rf1/rf2）或由顾客接受旧52cm规格"
+            },
+            {
+              "garment": 2,
+              "parts": [
+                "sleeve"
+              ],
+              "disposition": "replan",
+              "basisLengths": {
+                "sleeve": 830
+              },
+              "newLengths": {
+                "sleeve": 890
+              },
+              "requiredDelta": 60,
+              "reserve": 0,
+              "allowanceSufficient": false,
+              "material": [
+                {
+                  "part": "sleeve",
+                  "clothClass": "wool",
+                  "shade": "forest",
+                  "requiredLength": 890,
+                  "sufficient": true,
+                  "options": [
+                    {
+                      "roll": "rf1",
+                      "shade": "forest",
+                      "free": 17690
+                    },
+                    {
+                      "roll": "rf2",
+                      "shade": "forest",
+                      "free": 8000
+                    }
+                  ]
+                }
+              ],
+              "materialSufficient": true,
+              "refitParts": [
+                "sleeve"
+              ],
+              "intervention": "iv-g2",
+              "note": "未裁，按新袖长890mm 改版；forest 连续料充足"
+            }
+          ],
+          "proposedPriceDelta": 154,
+          "proposedNewDeadline": 1797760800,
+          "priceDelta": 154,
+          "newDeadline": 1797760800,
+          "status": "approved",
+          "openedBy": "fit1",
+          "openedAt": 1796524800,
+          "approval": {
+            "customer": "c-lin",
+            "statement": "顾客 c-lin 现场选择：外套1不接受旧规格，同意按抬臂尺寸重裁袖片（认可同色料差价77分及重裁重做安排）；外套2按890mm制作（差价77分）；合计差价154分；认可新工期 2026-12-20 18:00。",
+            "at": 1796526600,
+            "by": "manager1"
+          },
+          "approvedBy": "manager1",
+          "approvedAt": 1796526600
+        },
+        "production": {
+          "order": "o1",
+          "state": "fitting",
+          "due": 1797588000,
+          "pattern": "coat-a",
+          "originalProfile": "m1",
+          "garments": [
+            {
+              "garment": 1,
+              "plannedPieces": 3,
+              "cutPieces": 3,
+              "canCut": false,
+              "tickets": [
+                {
+                  "id": "assembly-1",
+                  "assigned": "cut1",
+                  "phase": "assembly",
+                  "state": "done",
+                  "parts": [
+                    "body",
+                    "lining",
+                    "sleeve"
+                  ],
+                  "previous": null
+                }
+              ],
+              "fittings": [
+                {
+                  "id": "f-old",
+                  "slot": "v-old",
+                  "result": "pass",
+                  "round": 1,
+                  "at": 1796437200
+                }
+              ],
+              "additionalFittings": 1,
+              "check": null
+            },
+            {
+              "garment": 2,
+              "plannedPieces": 3,
+              "cutPieces": 0,
+              "canCut": true,
+              "tickets": [],
+              "fittings": [],
+              "additionalFittings": 2,
+              "check": null
+            }
+          ],
+          "awaitingCut": [
+            2
+          ],
+          "unfinishedTickets": [],
+          "openFittings": [
+            {
+              "id": "v-g2-plan",
+              "order": "o1",
+              "type": "fitting",
+              "bay": "r1",
+              "person": "fit2",
+              "starts": 1796695200,
+              "ends": 1796697900,
+              "accessible": false,
+              "revision": 1,
+              "state": "booked",
+              "arrivedAt": null,
+              "completedAt": null,
+              "reason": null
+            }
+          ],
+          "canRelease": false,
+          "latestInspection": null
+        },
+        "summary": {
+          "order": "o1",
+          "state": "fitting",
+          "appointment": [
+            {
+              "id": "v-g2-plan",
+              "type": "fitting",
+              "starts": 1796695200,
+              "ends": 1796697900,
+              "status": "booked",
+              "completedAt": null
+            },
+            {
+              "id": "v-old",
+              "type": "fitting",
+              "starts": 1796436000,
+              "ends": 1796438700,
+              "status": "finished",
+              "completedAt": 1796438400
+            }
+          ],
+          "promisedAt": 1797588000,
+          "price": {
+            "currency": "CNY",
+            "quoted": 366346,
+            "paid": 109904,
+            "due": 256442,
+            "correctionDelta": 154,
+            "proposedCorrectionDelta": 0,
+            "amendedTotal": 366500,
+            "amendedDue": 256596
+          },
+          "collection": []
+        },
+        "correctionsView": {
+          "order": "o1",
+          "corrections": [
+            {
+              "id": "corr-main",
+              "order": "o1",
+              "profile": "m2",
+              "basisProfile": "m1",
+              "detail": "补量差值+60mm 超过 g1 已裁袖片可放余量30mm：g1 明确走重裁；g2 未裁按890mm改版。同色 forest 料核对充足。",
+              "items": [
+                {
+                  "garment": 1,
+                  "parts": [
+                    "sleeve"
+                  ],
+                  "disposition": "recut",
+                  "basisLengths": {
+                    "sleeve": 830
+                  },
+                  "newLengths": {
+                    "sleeve": 890
+                  },
+                  "requiredDelta": 60,
+                  "reserve": 30,
+                  "allowanceSufficient": false,
+                  "material": [
+                    {
+                      "part": "sleeve",
+                      "clothClass": "wool",
+                      "shade": "forest",
+                      "requiredLength": 890,
+                      "sufficient": true,
+                      "options": [
+                        {
+                          "roll": "rf1",
+                          "shade": "forest",
+                          "free": 17690
+                        },
+                        {
+                          "roll": "rf2",
+                          "shade": "forest",
+                          "free": 8000
+                        }
+                      ]
+                    }
+                  ],
+                  "materialSufficient": true,
+                  "refitParts": [
+                    "sleeve"
+                  ],
+                  "intervention": "iv-g1",
+                  "note": "余量30 < 需放60，修整不可行；须按890mm 重裁袖片（同色 rf1/rf2）或由顾客接受旧52cm规格"
+                },
+                {
+                  "garment": 2,
+                  "parts": [
+                    "sleeve"
+                  ],
+                  "disposition": "replan",
+                  "basisLengths": {
+                    "sleeve": 830
+                  },
+                  "newLengths": {
+                    "sleeve": 890
+                  },
+                  "requiredDelta": 60,
+                  "reserve": 0,
+                  "allowanceSufficient": false,
+                  "material": [
+                    {
+                      "part": "sleeve",
+                      "clothClass": "wool",
+                      "shade": "forest",
+                      "requiredLength": 890,
+                      "sufficient": true,
+                      "options": [
+                        {
+                          "roll": "rf1",
+                          "shade": "forest",
+                          "free": 17690
+                        },
+                        {
+                          "roll": "rf2",
+                          "shade": "forest",
+                          "free": 8000
+                        }
+                      ]
+                    }
+                  ],
+                  "materialSufficient": true,
+                  "refitParts": [
+                    "sleeve"
+                  ],
+                  "intervention": "iv-g2",
+                  "note": "未裁，按新袖长890mm 改版；forest 连续料充足"
+                }
+              ],
+              "proposedPriceDelta": 154,
+              "proposedNewDeadline": 1797760800,
+              "priceDelta": 154,
+              "newDeadline": 1797760800,
+              "status": "approved",
+              "openedBy": "fit1",
+              "openedAt": 1796524800,
+              "approval": {
+                "customer": "c-lin",
+                "statement": "顾客 c-lin 现场选择：外套1不接受旧规格，同意按抬臂尺寸重裁袖片（认可同色料差价77分及重裁重做安排）；外套2按890mm制作（差价77分）；合计差价154分；认可新工期 2026-12-20 18:00。",
+                "at": 1796526600,
+                "by": "manager1"
+              },
+              "approvedBy": "manager1",
+              "approvedAt": 1796526600
+            }
+          ],
+          "approvedDelta": 154,
+          "proposedDelta": 0
+        },
+        "keepProduction": {
+          "order": "o-keep",
+          "state": "assembly",
+          "due": 1797588000,
+          "pattern": "coat-a",
+          "originalProfile": "m-keep",
+          "garments": [
+            {
+              "garment": 1,
+              "plannedPieces": 3,
+              "cutPieces": 3,
+              "canCut": false,
+              "tickets": [
+                {
+                  "id": "assembly-keep",
+                  "assigned": "cut2",
+                  "phase": "assembly",
+                  "state": "done",
+                  "parts": [
+                    "body",
+                    "lining",
+                    "sleeve"
+                  ],
+                  "previous": null
+                }
+              ],
+              "fittings": [],
+              "additionalFittings": 2,
+              "check": null
+            }
+          ],
+          "awaitingCut": [],
+          "unfinishedTickets": [],
+          "openFittings": [
+            {
+              "id": "v-keep",
+              "order": "o-keep",
+              "type": "fitting",
+              "bay": "r1",
+              "person": "fit2",
+              "starts": 1796608800,
+              "ends": 1796611500,
+              "accessible": false,
+              "revision": 1,
+              "state": "booked",
+              "arrivedAt": null,
+              "completedAt": null,
+              "reason": null
+            }
+          ],
+          "canRelease": false,
+          "latestInspection": null
+        },
+        "keepSummary": {
+          "order": "o-keep",
+          "state": "assembly",
+          "appointment": [
+            {
+              "id": "v-keep",
+              "type": "fitting",
+              "starts": 1796608800,
+              "ends": 1796611500,
+              "status": "booked",
+              "completedAt": null
+            }
+          ],
+          "promisedAt": 1797588000,
+          "price": {
+            "currency": "CNY",
+            "quoted": 183054,
+            "paid": 54917,
+            "due": 128137,
+            "correctionDelta": 0,
+            "proposedCorrectionDelta": 0,
+            "amendedTotal": 183054,
+            "amendedDue": 128137
+          },
+          "collection": []
+        }
+      },
+      "steps": [
+        {
+          "at": 1796346300,
+          "actor": "manager1",
+          "action": "pattern-add",
+          "revision": 1
+        },
+        {
+          "at": 1796346600,
+          "actor": "stock1",
+          "action": "roll-add",
+          "revision": null
+        },
+        {
+          "at": 1796346600,
+          "actor": "stock1",
+          "action": "roll-add",
+          "revision": null
+        },
+        {
+          "at": 1796346600,
+          "actor": "stock1",
+          "action": "roll-add",
+          "revision": null
+        },
+        {
+          "at": 1796346600,
+          "actor": "stock1",
+          "action": "roll-add",
+          "revision": null
+        },
+        {
+          "at": 1796347200,
+          "actor": "desk1",
+          "action": "order-open",
+          "revision": null
+        },
+        {
+          "at": 1796347800,
+          "actor": "fit1",
+          "action": "measure",
+          "revision": null
+        },
+        {
+          "at": 1796348400,
+          "actor": "desk1",
+          "action": "quote-offer",
+          "revision": null
+        },
+        {
+          "at": 1796349000,
+          "actor": "manager1",
+          "action": "room-add",
+          "revision": null
+        },
+        {
+          "at": 1796349000,
+          "actor": "manager1",
+          "action": "room-add",
+          "revision": null
+        },
+        {
+          "at": 1796349000,
+          "actor": "manager1",
+          "action": "shift-add",
+          "revision": null
+        },
+        {
+          "at": 1796349000,
+          "actor": "manager1",
+          "action": "shift-add",
+          "revision": null
+        },
+        {
+          "at": 1796349000,
+          "actor": "manager1",
+          "action": "shift-add",
+          "revision": null
+        },
+        {
+          "at": 1796349000,
+          "actor": "manager1",
+          "action": "shift-add",
+          "revision": null
+        },
+        {
+          "at": 1796349000,
+          "actor": "manager1",
+          "action": "shift-add",
+          "revision": null
+        },
+        {
+          "at": 1796349000,
+          "actor": "manager1",
+          "action": "shift-add",
+          "revision": null
+        },
+        {
+          "at": 1796349000,
+          "actor": "manager1",
+          "action": "shift-add",
+          "revision": null
+        },
+        {
+          "at": 1796349000,
+          "actor": "manager1",
+          "action": "shift-add",
+          "revision": null
+        },
+        {
+          "at": 1796349000,
+          "actor": "manager1",
+          "action": "shift-add",
+          "revision": null
+        },
+        {
+          "at": 1796349000,
+          "actor": "manager1",
+          "action": "shift-add",
+          "revision": null
+        },
+        {
+          "at": 1796349000,
+          "actor": "manager1",
+          "action": "shift-add",
+          "revision": null
+        },
+        {
+          "at": 1796349600,
+          "actor": "desk1",
+          "action": "quote-accept",
+          "revision": null
+        },
+        {
+          "at": 1796349900,
+          "actor": "cash1",
+          "action": "payment",
+          "revision": null
+        },
+        {
+          "at": 1796364000,
+          "actor": "cut1",
+          "action": "cut",
+          "revision": null
+        },
+        {
+          "at": 1796364600,
+          "actor": "cut1",
+          "action": "ticket-start",
+          "revision": null
+        },
+        {
+          "at": 1796373000,
+          "actor": "cut1",
+          "action": "ticket-done",
+          "revision": null
+        },
+        {
+          "at": 1796434800,
+          "actor": "desk1",
+          "action": "visit-book",
+          "revision": 1
+        },
+        {
+          "at": 1796436000,
+          "actor": "desk1",
+          "action": "visit-arrive",
+          "revision": 2
+        },
+        {
+          "at": 1796437200,
+          "actor": "fit1",
+          "action": "fitting",
+          "revision": null
+        },
+        {
+          "at": 1796438400,
+          "actor": "fit1",
+          "action": "visit-close",
+          "revision": 3
+        },
+        {
+          "at": 1796441400,
+          "actor": "desk1",
+          "action": "order-open",
+          "revision": null
+        },
+        {
+          "at": 1796441400,
+          "actor": "fit2",
+          "action": "measure",
+          "revision": null
+        },
+        {
+          "at": 1796441400,
+          "actor": "desk1",
+          "action": "quote-offer",
+          "revision": null
+        },
+        {
+          "at": 1796441400,
+          "actor": "desk1",
+          "action": "quote-accept",
+          "revision": null
+        },
+        {
+          "at": 1796441400,
+          "actor": "cash1",
+          "action": "payment",
+          "revision": null
+        },
+        {
+          "at": 1796441400,
+          "actor": "cut2",
+          "action": "cut",
+          "revision": null
+        },
+        {
+          "at": 1796441400,
+          "actor": "cut2",
+          "action": "ticket-start",
+          "revision": null
+        },
+        {
+          "at": 1796441400,
+          "actor": "cut2",
+          "action": "ticket-done",
+          "revision": null
+        },
+        {
+          "at": 1796441400,
+          "actor": "desk1",
+          "action": "visit-book",
+          "revision": 1
+        },
+        {
+          "at": 1796521200,
+          "actor": "fit1",
+          "action": "measure",
+          "revision": null
+        },
+        {
+          "at": 1796521200,
+          "actor": "fit1",
+          "action": "measure",
+          "expectedError": "measurement-stale",
+          "code": "measurement-stale"
+        },
+        {
+          "at": 1796523000,
+          "actor": "fit1",
+          "action": "intervention-open",
+          "revision": null
+        },
+        {
+          "at": 1796523000,
+          "actor": "fit1",
+          "action": "intervention-open",
+          "revision": null
+        },
+        {
+          "at": 1796523600,
+          "actor": "cut1",
+          "action": "cut",
+          "expectedError": "intervention",
+          "code": "intervention"
+        },
+        {
+          "at": 1796523600,
+          "actor": "desk1",
+          "action": "quote-offer",
+          "expectedError": "order-state",
+          "code": "order-state"
+        },
+        {
+          "at": 1796523600,
+          "actor": "desk1",
+          "action": "order-cancel",
+          "expectedError": "cancellation",
+          "code": "cancellation"
+        },
+        {
+          "at": 1796523600,
+          "actor": "desk1",
+          "action": "visit-arrive",
+          "expectedError": "appointment-stale",
+          "code": "appointment-stale"
+        },
+        {
+          "at": 1796524800,
+          "actor": "fit1",
+          "action": "correction-open",
+          "expectedError": "allowance-insufficient",
+          "code": "allowance-insufficient"
+        },
+        {
+          "at": 1796524800,
+          "actor": "fit1",
+          "action": "correction-open",
+          "revision": null
+        },
+        {
+          "at": 1796526600,
+          "actor": "manager1",
+          "action": "correction-approve",
+          "revision": null
+        },
+        {
+          "at": 1796527200,
+          "actor": "manager1",
+          "action": "intervention-close",
+          "revision": null
+        },
+        {
+          "at": 1796527200,
+          "actor": "manager1",
+          "action": "intervention-close",
+          "revision": null
+        },
+        {
+          "at": 1796527800,
+          "actor": "fit1",
+          "action": "fitting",
+          "expectedError": "fitting-visit",
+          "code": "fitting-visit"
+        },
+        {
+          "at": 1796548800,
+          "actor": "desk1",
+          "action": "visit-book",
+          "revision": 1
+        }
+      ]
+    }
+  }
+}

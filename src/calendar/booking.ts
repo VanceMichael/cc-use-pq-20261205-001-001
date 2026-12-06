@@ -49,7 +49,8 @@ function active(row: Appointment) {
 function transitionAllowed(order:Order,type:SlotType) {
   if (type==='measure') return order.state==='intake';
   if (type==='collection') return order.state==='ready';
-  return ['assembly','fitting'].includes(order.state);
+  // 试身按衣件核对：某件初缝完成即可约试身，不必等同一订单全部衣件落剪。
+  return ['cutting','assembly','fitting'].includes(order.state);
 }
 
 function scheduleProblems(store:Ledger, order:Order, at:number, choice:Pick<Appointment,
